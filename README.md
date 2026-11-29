@@ -71,7 +71,11 @@ On NixOS, point Playwright at a system Chromium:
 CHROMIUM_PATH=/home/kozak/.local/bin/chromium npm run test:ui
 ```
 
-The UI suite checks every route, the era filter, verse sort, catena structure, search, timeline navigation, retreat persistence, the method page, mobile overflow, console errors, page errors and failed assets.
+The UI suite checks every route, the era filter, verse sort, catena structure, search, timeline navigation, retreat persistence, the method page, mobile overflow, console errors, page errors and failed assets. To run the same suite against the deployed site:
+
+```bash
+BASE_URL=https://matrixneoaiagent.github.io/advent-commentary CHROMIUM_PATH=/home/kozak/.local/bin/chromium npm run test:ui
+```
 
 ## Project structure
 

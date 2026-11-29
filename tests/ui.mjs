@@ -27,7 +27,10 @@ const MIME = {
   ".xml": "application/xml",
 };
 
-const server = http.createServer((req, res) => {
+const liveBase = process.env.BASE_URL ? process.env.BASE_URL.replace(/\/$/, "") : "";
+const shotPrefix = liveBase ? "live-" : "";
+
+const server = liveBase ? null : http.createServer((req, res) => {
   const urlPath = decodeURIComponent((req.url || "/").split("?")[0]);
   const rel = urlPath === "/" ? "index.html" : urlPath.replace(/^\/+/, "");
   const file = path.resolve(root, rel);
@@ -40,8 +43,10 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 
-await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-const base = `http://127.0.0.1:${server.address().port}`;
+if (server) {
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+}
+const base = liveBase || `http://127.0.0.1:${server.address().port}`;
 
 const failures = [];
 const passes = [];
@@ -78,7 +83,7 @@ check((await page.locator("h1").count()) === 1, "home: exactly one h1");
 check((await page.locator(".stat-num").first().innerText()) === "40", "home: 40 quotations in stats");
 check((await page.locator(".reading-card").count()) === 4, "home: four reading cards");
 check((await page.locator(".wreath").count()) === 1, "home: wreath renders");
-await page.screenshot({ path: path.join(shots, "desktop-home.png"), fullPage: false });
+await page.screenshot({ path: path.join(shots, shotPrefix + "desktop-home.png"), fullPage: false });
 
 const routes = [
   ["#/readings", "the readings"],
@@ -175,15 +180,15 @@ console.log("\nDesktop and mobile screenshots");
 await page.setViewportSize({ width: 1600, height: 900 });
 await page.goto(base + "/#/", { waitUntil: "networkidle" });
 await page.waitForTimeout(300);
-await page.screenshot({ path: path.join(shots, "claim.png"), fullPage: false });
-await page.screenshot({ path: path.join(shots, "desktop-home-large.png"), fullPage: true });
+await page.screenshot({ path: path.join(shots, shotPrefix + "claim.png"), fullPage: false });
+await page.screenshot({ path: path.join(shots, shotPrefix + "desktop-home-large.png"), fullPage: true });
 await page.setViewportSize({ width: 1200, height: 630 });
 await page.goto(base + "/#/", { waitUntil: "networkidle" });
 await page.addStyleTag({
   content: ".hero-meta{display:none!important}.stats{display:none!important}.hero{padding:34px 0 0!important}.hero-grid{gap:24px!important}.hero-title{font-size:5.2rem!important}.hero-sub{margin-bottom:22px!important}",
 });
 await page.waitForTimeout(300);
-await page.screenshot({ path: path.join(shots, "og.png"), fullPage: false });
+await page.screenshot({ path: path.join(shots, shotPrefix + "og.png"), fullPage: false });
 
 const mobile = await browser.newPage({
   viewport: { width: 390, height: 844 },
@@ -199,11 +204,11 @@ check((await mobile.locator(".nav a").count()) === 6, "mobile: six nav links");
 const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 check(overflow <= 1, `mobile: no horizontal page overflow (${overflow}px)`);
 check((await mobile.locator("h1").count()) === 1, "mobile: one h1");
-await mobile.screenshot({ path: path.join(shots, "mobile-home.png"), fullPage: false });
+await mobile.screenshot({ path: path.join(shots, shotPrefix + "mobile-home.png"), fullPage: false });
 await mobile.goto(base + "/#/reading/mark-1", { waitUntil: "networkidle" });
 const mOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
 check(mOverflow <= 1, `mobile reading: no horizontal page overflow (${mOverflow}px)`);
-await mobile.screenshot({ path: path.join(shots, "mobile-reading.png"), fullPage: false });
+await mobile.screenshot({ path: path.join(shots, shotPrefix + "mobile-reading.png"), fullPage: false });
 check(mobileErrors.length === 0, `mobile: no console errors (${mobileErrors.length})`);
 
 console.log("\nClean console and assets");
@@ -219,7 +224,7 @@ results.push({ passes, failures, consoleErrors, pageErrors, badResponses, timest
 fs.writeFileSync(path.join(root, "tests", "ui-results.json"), JSON.stringify(results, null, 2));
 
 await browser.close();
-server.close();
+if (server) server.close();
 
 console.log(`\n${passes.length} passed, ${failures.length} failed.`);
 process.exit(failures.length ? 1 : 0);
