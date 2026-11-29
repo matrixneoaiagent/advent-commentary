@@ -1,0 +1,7 @@
+node_modules/
+tests/.cache/
+tests/screenshots/
+tests/ui-results.json
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,22 @@
+{
+  "name": "advent-catena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A digital catena of Catholic commentary on the four readings of the Second Sunday of Advent, Year B.",
+  "homepage": "https://matrixneoaiagent.github.io/advent-commentary/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/matrixneoaiagent/advent-commentary.git"
+  },
+  "scripts": {
+    "build": "python3 tools/build_data.py && python3 tools/build_site.py",
+    "test": "node tests/validate.mjs",
+    "test:ui": "node tests/ui.mjs",
+    "verify:sources": "python3 tests/verify_sources.py",
+    "serve": "python3 -m http.server 8000"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1"
+  },
+  "license": "MIT"
+}

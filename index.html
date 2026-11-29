@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Advent Catena — 40 quotations, 19 voices, on the Second Sunday of Advent, Year B</title>
+<meta name="description" content="A digital catena of Catholic commentary on Isaiah 40, Psalm 85, 2 Peter 3 and Mark 1 — the four readings of the Second Sunday of Advent, Year B. Forty verbatim quotations, attributed and linked to public-domain or official sources.">
+<link rel="canonical" href="https://matrixneoaiagent.github.io/advent-commentary/">
+<meta name="theme-color" content="#0f0a1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Advent Catena">
+<meta property="og:description" content="Forty quotations from nineteen voices, across eighteen centuries. Catholic commentary on the four readings of the Second Sunday of Advent, Year B.">
+<meta property="og:url" content="https://matrixneoaiagent.github.io/advent-commentary/">
+<meta property="og:image" content="https://matrixneoaiagent.github.io/advent-commentary/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Advent Catena">
+<meta name="twitter:description" content="Forty quotations, nineteen voices, eighteen centuries.">
+<meta name="twitter:image" content="https://matrixneoaiagent.github.io/advent-commentary/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="brand" href="#/" aria-label="The Advent Catena, home">
+      <span class="brand-star" aria-hidden="true">✶</span>
+      <span class="brand-text">The Advent <em>Catena</em></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#/readings" data-nav="readings">Readings</a>
+      <a href="#/catena" data-nav="catena">Catena</a>
+      <a href="#/timeline" data-nav="timeline">Timeline</a>
+      <a href="#/threads" data-nav="threads">Threads</a>
+      <a href="#/retreat" data-nav="retreat">Retreat</a>
+      <a href="#/method" data-nav="method">Method</a>
+    </nav>
+    <button class="search-btn" type="button" id="search-open" aria-haspopup="dialog" aria-controls="search-dialog">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <span class="search-label">Search</span>
+      <kbd aria-hidden="true">/</kbd>
+    </button>
+  </div>
+</header>
+
+<div class="search-dialog" id="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="search-title" class="sr-only">Search the catena</h2>
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="search-input" type="search" placeholder="Search quotations, authors, verses, themes…" autocomplete="off" spellcheck="false" aria-label="Search quotations, authors, verses and themes">
+      <button class="icon-btn" type="button" id="search-close" aria-label="Close search">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="search-hint" id="search-hint">Try “wilderness”, “mercy”, “thief”, “Augustine”, or “Mark 1:3”.</div>
+    <div class="search-results" id="search-results" aria-live="polite"></div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-star" aria-hidden="true">✶</span>
+      <p><strong>The Advent Catena</strong><br><span class="muted">A commentary chain for the Second Sunday of Advent, Year B.</span></p>
+    </div>
+    <div class="footer-links">
+      <a href="#/method">Method &amp; sources</a>
+      <a href="https://github.com/matrixneoaiagent/advent-commentary" rel="noopener">Source code</a>
+      <a href="https://github.com/matrixneoaiagent/advent-commentary/blob/main/LICENSE" rel="noopener">MIT licence</a>
+      <a href="https://poidh.xyz/base/bounty/1572" rel="noopener">POIDH #1572</a>
+    </div>
+    <p class="footer-fine">Quotations are verbatim from public-domain or official editions; summaries are labelled. Site code MIT. Built <em>ad maiorem Dei gloriam</em>.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
